@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   notify:
@@ -23,6 +24,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import glob
@@ -52,6 +55,8 @@ jobs:
               raise SystemExit("IndexNow key file content does not match its filename")
 
           urls = set()
+          explicit_file = Path(".indexnow-urls")
+          explicit_mode = False
 
           if event == "workflow_dispatch":
               changed = []
@@ -69,14 +74,20 @@ jobs:
                       text=True
                   ).splitlines()
 
-              # A sitemap, workflow or root key change should refresh every submitted URL.
               submit_all = (
                   "sitemap.xml" in changed
                   or ".github/workflows/indexnow.yml" in changed
-                  or any(re.fullmatch(r"[A-Za-z0-9-]{8,128}\\.txt", Path(p).name) for p in changed)
+                  or any(re.fullmatch(r"[A-Za-z0-9-]{8,128}\.txt", Path(p).name) for p in changed)
               )
+              explicit_mode = ".indexnow-urls" in changed
 
-          if submit_all:
+          if explicit_mode:
+              for line in explicit_file.read_text(encoding="utf-8").splitlines():
+                  value = line.strip()
+                  if value and not value.startswith("#"):
+                      urls.add(value)
+              print(f"Targeted submission: loaded {len(urls)} URL(s) from .indexnow-urls")
+          elif submit_all:
               root = ET.parse("sitemap.xml").getroot()
               for node in root.iter():
                   if node.tag.endswith("loc") and node.text:
@@ -90,8 +101,48 @@ jobs:
                   elif path.endswith("/index.html") and not path.startswith("images/"):
                       slug = path[:-len("/index.html")].strip("/")
                       urls.add(SITE + "/" + slug + "/")
-
               print(f"Push run: found {len(urls)} changed page URL(s)")
+
+          # Push-triggered runs wait for this commit's GitHub Pages deployment
+          # so IndexNow is sent only after the new site is live.
+          if event == "push":
+              repo = os.environ.get("GITHUB_REPOSITORY", "")
+              sha = os.environ.get("AFTER_SHA", "")
+              token = os.environ.get("GH_TOKEN", "")
+              if not repo or not sha or not token:
+                  raise SystemExit("Missing repository, deployment SHA or GitHub token")
+              api = f"https://api.github.com/repos/{repo}/actions/runs?head_sha={sha}&per_page=20"
+              deadline = __import__("time").time() + 900
+              deployed = False
+              while __import__("time").time() < deadline:
+                  req = urllib.request.Request(api, headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": f"Bearer {token}",
+                      "X-GitHub-Api-Version": "2022-11-28"
+                  })
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.loads(response.read().decode("utf-8"))
+                  candidates = [
+                      run for run in data.get("workflow_runs", [])
+                      if run.get("path") == "dynamic/pages/pages-build-deployment"
+                  ]
+                  if candidates:
+                      latest = sorted(
+                          candidates,
+                          key=lambda run: run.get("created_at", ""),
+                          reverse=True
+                      )[0]
+                      if latest.get("status") == "completed":
+                          if latest.get("conclusion") != "success":
+                              raise SystemExit(
+                                  f"GitHub Pages deployment did not succeed: {latest.get('conclusion')}"
+                              )
+                          deployed = True
+                          print("GitHub Pages deployment completed successfully; submitting IndexNow URLs.")
+                          break
+                  __import__("time").sleep(10)
+              if not deployed:
+                  raise SystemExit("Timed out waiting for the matching GitHub Pages deployment")
 
           if not urls:
               print("No page URLs to submit; nothing to do.")
