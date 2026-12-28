@@ -41,7 +41,7 @@ jobs:
 
           key_files = [
               Path(p) for p in glob.glob("*.txt")
-              if re.fullmatch(r"[A-Za-z0-9-]{8,128}\\.txt", Path(p).name)
+              if re.fullmatch(r"[A-Za-z0-9-]{8,128}\.txt", Path(p).name)
           ]
           if len(key_files) != 1:
               raise SystemExit(f"Expected exactly one root IndexNow key file; found {len(key_files)}")
