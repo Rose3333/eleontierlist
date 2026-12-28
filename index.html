@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Independent Eleons PvE tier list with source-linked rankings, starter advice, type matchups, evolution routes, locations, skills and stat guides.">
+  <meta name="description" content="Independent Eleons PvE tier list with source-linked rankings, starter tips, gym battle strategy, type matchups, evolution routes, catching and stat guides.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#0b1020">
   <link rel="canonical" href="https://eleontierlist.com/">
@@ -21,12 +21,12 @@
   <meta property="og:image:alt" content="Eleons Tier List — Best Eleons Ranked, S to D">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eleons Tier List (December 2026) — Best Eleons Ranked">
-  <meta name="twitter:description" content="Provisional, source-linked PvE rankings with original type, evolution, location, skill and starter guides.">
+  <meta name="twitter:description" content="Provisional, source-linked PvE rankings, starter advice and gym battle strategy, with original type, evolution, location and skill guides.">
   <meta name="twitter:image" content="https://eleontierlist.com/og-image.png">
   <meta name="twitter:image:alt" content="Eleons Tier List — Best Eleons Ranked">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Eleons Tier List (December 2026) — Best Eleons Ranked">
-  <meta property="og:description" content="Independent Eleons PvE rankings and original guides to type matchups, evolution routes, locations, skills and encounter utility.">
+  <meta property="og:description" content="Independent Eleons PvE rankings, starter advice and gym battle strategy, plus original guides to type matchups, evolution routes, locations, skills and stats.">
   <title>Eleons Tier List (December 2026) — Best Eleons Ranked</title>
   <style>
     :root {
@@ -239,7 +239,21 @@
     .ranking-reason { color:#c0c9dc; }
     .dimension-tools { margin:28px auto 12px; width:min(1160px,calc(100% - 40px)); padding:15px 18px; border-left:2px solid var(--lime); background:rgba(201,243,106,.045); }
     @media(max-width:650px){.dimension-rankings{padding-top:34px}.dimension-table th,.dimension-table td{padding:9px 8px;font-size:10px}.dimension-tools{width:calc(100% - 28px)}}
-</style>
+
+    .gym-preview-table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft)}
+    .gym-preview-table{width:100%;min-width:720px;border-collapse:collapse}
+    .gym-preview-table th,.gym-preview-table td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .gym-preview-table th{color:var(--lime);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+    .gym-preview-table td{color:var(--muted);font-size:11px;line-height:1.7}
+    .gym-preview-table td strong{color:var(--ink)}
+    .gym-preview-note{margin:13px 0 0;padding:14px 17px;border-left:2px solid var(--blue);background:rgba(145,216,243,.045);color:var(--muted);font-size:10px;line-height:1.75}
+    .gym-preview-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:17px;padding:18px 20px;border:1px solid rgba(201,243,106,.22);border-radius:15px;background:rgba(201,243,106,.045)}
+    .gym-preview-cta strong{display:block;font:400 20px var(--serif);color:var(--ink)}
+    .gym-preview-cta span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.65}
+    .gym-preview-cta a{flex:none;color:var(--lime);font-size:10px;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(201,243,106,.4);padding-bottom:4px}
+    @media(max-width:650px){.gym-preview-cta{align-items:flex-start;flex-direction:column}.gym-preview-table{min-width:680px}}
+
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -263,7 +277,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="Eleons tier list home"><span class="brand-mark">E</span> Eleons Tier List</a>
-      <nav class="nav" aria-label="Main navigation"><a href="/">Tier List</a><a href="/codes/">Codes</a><a href="/all-eleons/">All Eleons</a><a href="/morfur/">Morfur</a><a href="/eleons-roblox/">Eleons Roblox</a><a href="/stats/">Stats</a><a href="/about/">About</a><a href="/catching/">Catching</a><a href="/starters/">Starters</a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="/">Tier List</a><a href="/codes/">Codes</a><a href="/all-eleons/">All Eleons</a><a href="/morfur/">Morfur</a><a href="/eleons-roblox/">Eleons Roblox</a><a href="/stats/">Stats</a><a href="/about/">About</a><a href="/catching/">Catching</a><a href="/starters/">Starters</a><a href="/gym-battles/">Gyms</a></nav>
     </div>
   </header>
 
@@ -276,6 +290,7 @@
         <div class="hero-actions">
           <a class="button" href="#rankings">Browse rankings ↓</a>
           <a class="button secondary" href="#starters">Best starter?</a>
+          <a class="button secondary" href="/gym-battles/">First gym guide</a>
         </div>
         <p class="hero-note">Independent fan-made guide · PvE focus · Not affiliated with or endorsed by Eleon Co. or Roblox</p>
       </div>
@@ -590,6 +605,32 @@
       <div class="related-guides">Need a direct recommendation? Read <a href="/best-starter/">which Eleons starter is best</a>, or compare all three in the <a href="/starters/">complete starter guide</a>.</div>
     </section>
 
+
+    <section class="content-section alt" id="gym-battles-preview">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">Matchup-specific picks</p><h2>Best Eleons for <em>Gym Battles.</em></h2></div>
+          <p class="section-desc">A tier rank is not a fixed gym team. For Dream Keeper Marin, build around the matchup: bring a practical Fire option, add counter coverage, and keep a safe answer for reported Toxic pressure.</p>
+        </div>
+        <div class="gym-preview-table-wrap">
+          <table class="gym-preview-table">
+            <thead><tr><th>Gym / Battle</th><th>Recommended Eleons</th><th>Why they help</th></tr></thead>
+            <tbody>
+              <tr><td>Dream Keeper Marin · Fire coverage</td><td><strong>Scoraptor / Scovello</strong></td><td>Scoraptor is available as a starter, and Fire vs Flora is the clearest confirmed 2× example in our current Type Chart.</td></tr>
+              <tr><td>Dream Keeper Marin · Frost coverage</td><td><strong>Freever → Brawlcicle</strong></td><td>A frequently recommended matchup option with useful control. Our Type Chart still treats Frost vs Flora as unresolved, so check the in-game damage indicator.</td></tr>
+              <tr><td>Dream Keeper Marin · Air coverage</td><td><strong>Kindernal or another accessible Air pick</strong></td><td>Community guides highlight Air coverage for Marin's Orchardgami. The relevant Air dual-type interactions are not fully confirmed in our chart.</td></tr>
+              <tr><td>Dream Keeper Marin · Toxic answer</td><td><strong>A suitable Metal-type pivot</strong></td><td>Our Type Chart records Toxic vs Metal as a reported 0× immunity. Check the Eleon's secondary type before switching in.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gym-preview-note">Quinferno can add Fire/Air coverage if you already have one, but its final evolution trigger is not confirmed in our current reference. Scorvern evolves at Lv. 38, so Scoraptor or Scovello is the more practical Fire slot for the commonly suggested Lv. 30–35 first-gym preparation range.</p>
+        <div class="gym-preview-cta">
+          <div><strong>Prepare for Dream Keeper Marin</strong><span>See the recommended level range, role-based team template, flower puzzle, status threats and source notes.</span></div>
+          <a href="/gym-battles/">Read the Gym Battles Guide →</a>
+        </div>
+      </div>
+    </section>
+
     <section class="content-section wrap" id="field-guides">
   <p class="section-kicker">REFERENCE LIBRARY</p>
   <div class="section-head">
@@ -638,7 +679,7 @@
 
   </main>
 
-  <footer><div class="wrap"><a href="/">Tier List</a><a href="/codes/">Codes</a><a href="/all-eleons/">All Eleons</a><a href="/morfur/">Morfur</a><a href="/eleons-roblox/">Eleons Roblox</a><a href="/type-chart/">Type Chart</a><a href="/evolutions/">Evolutions</a><a href="/locations/">Locations</a><a href="/skills/">Skills</a><a href="/stats/">Stats</a><a href="/about/">Editorial policy</a><a href="/privacy/">Privacy</a><span>Independent fan-made guide · Not affiliated with Eleon Co. or Roblox.</span><span class="footer-priority-links"><a href="/catching/">Catching</a> · <a href="/starters/">Starters</a> · <a href="/best-starter/">Best Starter</a> · <a href="/lush-longtrail/">Lush Longtrail</a> · <a href="/freever/">Freever</a> · <a href="/puppetear/">Puppetear</a></span></div></footer>
+  <footer><div class="wrap"><a href="/">Tier List</a><a href="/codes/">Codes</a><a href="/all-eleons/">All Eleons</a><a href="/morfur/">Morfur</a><a href="/eleons-roblox/">Eleons Roblox</a><a href="/type-chart/">Type Chart</a><a href="/evolutions/">Evolutions</a><a href="/locations/">Locations</a><a href="/skills/">Skills</a><a href="/stats/">Stats</a><a href="/about/">Editorial policy</a><a href="/privacy/">Privacy</a><span>Independent fan-made guide · Not affiliated with Eleon Co. or Roblox.</span><span class="footer-priority-links"><a href="/catching/">Catching</a> · <a href="/starters/">Starters</a> · <a href="/gym-battles/">Gym Battles</a> · <a href="/best-starter/">Best Starter</a> · <a href="/lush-longtrail/">Lush Longtrail</a> · <a href="/freever/">Freever</a> · <a href="/puppetear/">Puppetear</a></span></div></footer>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
