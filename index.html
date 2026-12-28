@@ -222,6 +222,23 @@
     }
   
 .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px;margin:21px 0 0}.guide-card{display:block;padding:17px;border:1px solid var(--line);border-radius:14px;background:rgba(21,30,52,.55);text-decoration:none;transition:border-color .2s ease,transform .2s ease}.guide-card:hover{border-color:rgba(201,243,106,.5);transform:translateY(-2px)}.guide-card strong{display:block;color:var(--ink);font:400 19px var(--serif)}.guide-card span{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.65}
+
+    .tier-snapshot { margin: 0 0 26px; padding: 14px; border: 1px solid var(--line); border-radius: 19px; background: rgba(21,30,52,.72); }
+    .tier-snapshot img { display:block; width:100%; height:auto; border-radius: 13px; }
+    .tier-snapshot figcaption { margin: 9px 3px 0; color: var(--quiet); font-size: 10px; line-height: 1.6; }
+    .dimension-rankings { padding-top: 48px; }
+    .dimension-rankings h2 { margin: 0 0 17px; font: 400 clamp(30px,4vw,42px)/1.05 var(--serif); letter-spacing: -.04em; }
+    .dimension-table { width:100%; border-collapse:collapse; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--bg-soft); }
+    .dimension-table th,.dimension-table td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; color:var(--muted); font-size:12px; line-height:1.55; }
+    .dimension-table thead th { color:var(--lime); background:rgba(201,243,106,.055); font-size:9px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
+    .dimension-table tbody tr:last-child td { border-bottom:0; }
+    .dimension-table tbody td:nth-child(1) { width:62px; color:var(--quiet); font-weight:900; }
+    .dimension-table tbody td:nth-child(2) { color:var(--ink); font-weight:800; }
+    .ranking-source,.ranking-reason,.dimension-tools { margin:10px 0 0; color:var(--muted); font-size:11px; line-height:1.75; }
+    .ranking-source a,.ranking-reason a,.dimension-tools a { color:var(--lime); text-underline-offset:3px; }
+    .ranking-reason { color:#c0c9dc; }
+    .dimension-tools { margin:28px auto 12px; width:min(1160px,calc(100% - 40px)); padding:15px 18px; border-left:2px solid var(--lime); background:rgba(201,243,106,.045); }
+    @media(max-width:650px){.dimension-rankings{padding-top:34px}.dimension-table th,.dimension-table td{padding:9px 8px;font-size:10px}.dimension-tools{width:calc(100% - 28px)}}
 </style>
   <script type="application/ld+json">
   {
@@ -289,7 +306,12 @@
         <p class="section-desc">A practical PvE tier list for story progress, gyms, route battles, Apex encounters and Survival. Each pick includes a quick reason, so you can decide what deserves a team slot.</p>
       </div>
 
-      <div class="tier-stack">
+      <figure class="tier-snapshot">
+  <img src="/images/eleons-tier-snapshot-december-2026.svg" width="1200" height="470" alt="December 2026 provisional Eleons PvE tier snapshot: S tier Brawlcicle, Magnatlas and Alchetoad; A tier Scorvern, Quinferno and Floruxie; B tier Excalibear, Dreadrakel and Timburnal." loading="lazy" decoding="async">
+  <figcaption>December 2026 · Provisional independent PvE snapshot based on the current homepage tier placements.</figcaption>
+</figure>
+
+<div class="tier-stack">
 <section class="tier s" aria-labelledby="tier-s">
   <div class="tier-label"><span class="tier-letter" id="tier-s">S</span><span class="tier-name">Top utility</span></div>
   <div class="tier-content">
@@ -420,6 +442,63 @@
       <p class="micro-note">Provisional independent PvE placements—not controlled damage-test or PvP win-rate results. See <a href="/about/">the full ranking method, source-confidence notes and remaining research queue</a>.</p>
     </section>
 
+
+    <section class="dimension-rankings wrap" id="fastest-eleons">
+      <h2>Fastest Eleons</h2>
+      <table class="dimension-table">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Starter Eleon</th><th scope="col">Base Speed</th><th scope="col">Data basis</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Scoraptor</td><td>75</td><td>community-reported</td></tr>
+          <tr><td>2</td><td>Vinuki</td><td>65</td><td>community-reported</td></tr>
+          <tr><td>3</td><td>Cascub</td><td>40</td><td>community-reported</td></tr>
+        </tbody>
+      </table>
+      <p class="ranking-source">Source: <a href="/starters/">/starters/</a>, “Starter base-stat snapshot.” These are the three starter species with a comparable published base-stat table, not a complete speed ranking of every featured Eleon.</p>
+      <p class="ranking-reason">Why ranked this way: the rows are ordered by the community-derived base Speed values in the starter snapshot; they are not current individual battle stats.</p>
+    </section>
+
+    <section class="dimension-rankings wrap" id="highest-physical-attack">
+      <h2>Highest Physical Attack Eleons</h2>
+      <table class="dimension-table">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Starter Eleon</th><th scope="col">Base Attack</th><th scope="col">Data basis</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Cascub</td><td>65</td><td>community-reported</td></tr>
+          <tr><td>2</td><td>Scoraptor</td><td>55</td><td>community-reported</td></tr>
+          <tr><td>3</td><td>Vinuki</td><td>20</td><td>community-reported</td></tr>
+        </tbody>
+      </table>
+      <p class="ranking-source">Source: <a href="/starters/">/starters/</a>, “Starter base-stat snapshot.” These are base Attack values for the three starter species only.</p>
+      <p class="ranking-reason">Why ranked this way: the rows follow the published base Attack values, which the <a href="/stats/">Eleons stats</a> guide identifies as the offensive stat for Physical skills.</p>
+    </section>
+
+    <section class="dimension-rankings wrap" id="highest-magic-attack">
+      <h2>Highest Magic Attack Eleons</h2>
+      <table class="dimension-table">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Starter Eleon</th><th scope="col">Base Magic Attack</th><th scope="col">Data basis</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Vinuki</td><td>80</td><td>community-reported</td></tr>
+          <tr><td>2</td><td>Scoraptor</td><td>60</td><td>community-reported</td></tr>
+          <tr><td>3</td><td>Cascub</td><td>35</td><td>community-reported</td></tr>
+        </tbody>
+      </table>
+      <p class="ranking-source">Source: <a href="/starters/">/starters/</a>, “Starter base-stat snapshot.” These are base Magic Attack values for the three starter species only.</p>
+      <p class="ranking-reason">Why ranked this way: the rows follow the published base Magic Attack values, the offensive stat used by Magical skills.</p>
+    </section>
+
+    <section class="dimension-rankings wrap" id="best-starter-team-core">
+      <h2>Best Starter Eleons and Team Core</h2>
+      <table class="dimension-table">
+        <thead><tr><th scope="col">Starter</th><th scope="col">Documented progression</th><th scope="col">Role / opening note</th><th scope="col">Team-core pointer</th></tr></thead>
+        <tbody>
+          <tr><td>Scoraptor</td><td>Scovello → Scorvern</td><td>Lowest-friction first-gym pick; Fire advantage into the Flora-focused opening gym.</td><td>Freever is listed as a coverage partner for any starter.</td></tr>
+          <tr><td>Vinuki</td><td>Tynooki → Floruxie</td><td>Sustain and Magical damage; the Flora mirror is not a free opening win.</td><td>Freever is listed as a coverage partner for any starter.</td></tr>
+          <tr><td>Cascub</td><td>Samurain → Excalibear</td><td>Bulky Physical evolution line; Water is disadvantaged into Flora.</td><td>Freever is listed as a coverage partner for any starter.</td></tr>
+        </tbody>
+      </table>
+      <p class="ranking-source">Source: <a href="/starters/">/starters/</a>, “Starter facts,” “Starter base-stat snapshot” and “Early team coverage.” The Freever note is community-reported starter-guide advice.</p>
+      <p class="ranking-reason">Why ranked this way: the comparison weighs the documented opening matchup and later role rather than declaring one universal winner; see the <a href="/starters/">starter comparison and team coverage guide</a>.</p>
+    </section>
+    <p class="dimension-tools">For specimen-level stat context, read <a href="/stats/">Eleons stats</a>; for the live catch calculator, use <a href="/catching/">Eleons catch odds</a>.</p>
 
     <section class="content-section alt" id="ranking-method">
       <div class="wrap">
