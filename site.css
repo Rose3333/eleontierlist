@@ -138,3 +138,335 @@ body, button, input, select, textarea { font-family: 'Inter', system-ui, sans-se
     scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important;
   }
 }
+
+
+/* Round refresh: high-contrast type, tier hierarchy and first-screen ordering. */
+:root { --accent-lime: #C6F04A; }
+.site-header .nav > a.is-active,
+.site-header .nav > a[aria-current="page"],
+.site-header .nav .is-active {
+  color: #C6F04A;
+  border-bottom: 2px solid #C6F04A;
+}
+@media (max-width: 768px) {
+  .site-header .nav {
+    row-gap: 8px;
+    padding-bottom: 12px;
+  }
+}
+.site-header .nav > a.is-active:hover,
+.site-header .nav > a[aria-current="page"]:hover { color: #C6F04A; }
+
+/* Readable grey text across shared content pages. */
+.hero-updated,
+.hero-note,
+.image-credit,
+.micro-note,
+.tier-snapshot figcaption,
+.sources,
+.source-note,
+.pick-source,
+[class*="provisional"],
+.status-warn,
+.status-provisional {
+  color: rgba(203,213,225,.72) !important;
+  font-size: 13px;
+}
+.hero-updated { font-size: 12.5px !important; }
+.tier-snapshot figcaption { line-height: 1.55; }
+.sources { line-height: 1.7; }
+.hero-note { line-height: 1.5; }
+
+/* Homepage hero: artwork comes directly after the H1 and green answer. */
+.home-page .hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  grid-template-areas: "intro media" "details media" "actions media";
+  align-items: center;
+  column-gap: 34px;
+  row-gap: 12px;
+}
+.home-page .hero-intro { grid-area: intro; min-width: 0; }
+.home-page .hero-media {
+  grid-area: media;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  width: 100%;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+}
+.home-page .hero-details {
+  grid-area: details;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+.home-page .hero-details > summary { display: none; }
+.home-page .hero-details > .hero-updated,
+.home-page .hero-details > .hero-copy,
+.home-page .hero-details > .hero-note { display: block; }
+.home-page .hero-actions {
+  grid-area: actions;
+  justify-self: stretch;
+  width: 100%;
+}
+.home-page .hero-updated { margin-top: 0; }
+.home-page .hero-media::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 50% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(0,0,0,.55));
+}
+.home-page .art-caption {
+  color: rgba(255,255,255,.85);
+  text-shadow: 0 1px 5px rgba(0,0,0,.85), 0 0 12px rgba(0,0,0,.65);
+  z-index: 2;
+}
+.home-page .button {
+  background: #C6F04A;
+  color: #0F1A0A;
+  white-space: nowrap;
+}
+.home-page .button:hover { background: #d0f66b; }
+.home-page .button.secondary {
+  border: 1px solid rgba(255,255,255,.18);
+  background: transparent;
+  color: #f2f5fb;
+}
+.home-page .button.secondary:hover {
+  border-color: rgba(255,255,255,.18);
+  background: rgba(255,255,255,.04);
+  color: #f2f5fb;
+}
+
+/* Tier blocks have visible separation and a restrained grade-specific strip. */
+.home-page .tier + .tier {
+  margin-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.home-page .tier .tier-label {
+  position: sticky;
+  top: 70px;
+  z-index: 6;
+  align-self: start;
+  background: #0b1020;
+}
+.home-page .tier.s .tier-label { background: rgba(151,58,68,.16); }
+.home-page .tier.a .tier-label { background: rgba(176,105,46,.16); }
+.home-page .tier.b .tier-label { background: rgba(171,146,48,.15); }
+.home-page .tier.c .tier-label { background: rgba(66,128,87,.16); }
+.home-page .tier.d .tier-label { background: rgba(65,112,153,.16); }
+.home-page .tier.s .tier-letter { background: rgba(201,91,101,.19); color: #e99aa1; }
+.home-page .tier.a .tier-letter { background: rgba(220,142,74,.18); color: #e6ae76; }
+.home-page .tier.b .tier-letter { background: rgba(215,190,80,.17); color: #e0cb79; }
+.home-page .tier.c .tier-letter { background: rgba(102,172,119,.17); color: #9dcc9d; }
+.home-page .tier.d .tier-letter { background: rgba(103,153,190,.17); color: #a5c8e1; }
+
+/* Creature cards: elemental accent, compact descriptions and stronger hierarchy. */
+.home-page .pick {
+  position: relative;
+  overflow: hidden;
+  border-left: 1px solid rgba(222,232,255,.08);
+}
+.home-page .pick::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--pick-accent, #91d8f3);
+}
+.home-page .pick h3 {
+  color: #E6ECF5;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+}
+.home-page .pick .type {
+  color: rgba(203,213,225,.78);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.home-page .pick p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: #A9B4C8;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.home-page .pick .evo {
+  display: block;
+  margin-top: 7px;
+  color: rgba(203,213,225,.72);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.home-page .pick details.pick-source { margin-top: 8px; }
+.home-page .pick details.pick-source > summary {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(203,213,225,.72);
+  font: 600 12px var(--sans);
+}
+.home-page .pick details.pick-source > summary::after { display: none; }
+.home-page .pick details.pick-source > .source-note { padding-top: 6px; }
+
+/* Card grid widens only the A-tier comparison wall on desktop. */
+@media (min-width: 1024px) {
+  .home-page .tier.a .pick-grid {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+}
+
+/* At 640px the mobile hero follows the requested visual reading order. */
+@media (max-width: 640px) {
+  .home-page .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 26px 0 18px;
+  }
+  .home-page .hero-intro { order: 1; }
+  .home-page .hero-media {
+    order: 2;
+    width: 100%;
+    min-height: 0;
+    max-height: 280px;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+  }
+  .home-page .hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 280px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+  }
+  .home-page .hero-details {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .home-page .hero-details > summary {
+    display: list-item;
+    width: fit-content;
+    min-height: 0;
+    margin: 0;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: rgba(203,213,225,.82);
+    font: 600 13px/1.45 var(--sans);
+    cursor: pointer;
+  }
+  .home-page .hero-details > summary::after { display: none; }
+  .home-page .hero-details:not([open]) > .hero-updated,
+  .home-page .hero-details:not([open]) > .hero-copy,
+  .home-page .hero-details:not([open]) > .hero-note { display: none; }
+  .home-page .hero-details[open] > .hero-updated,
+  .home-page .hero-details[open] > .hero-copy,
+  .home-page .hero-details[open] > .hero-note {
+    display: block;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .home-page .hero-details[open] > .hero-updated { font-size: 12.5px; }
+  .home-page .hero-actions {
+    order: 4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .home-page .hero-actions .button {
+    display: inline-flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 9px;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: .045em;
+  }
+  .home-page .hero-actions .button:first-child { grid-column: 1 / -1; }
+  .home-page .hero-intro p,
+  .home-page .hero-details p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .home-page .hero-details .hero-updated { font-size: 12.5px; }
+  .home-page .tier .tier-label { top: 62px; }
+}
+
+/* Numeric explanations on long-form stat pages become readable data cards. */
+.numeric-copy-card {
+  margin: 13px 0;
+  padding: 15px 17px;
+  border: 1px solid rgba(198,240,74,.2);
+  border-left: 3px solid rgba(198,240,74,.75);
+  border-radius: 12px;
+  background: linear-gradient(110deg, rgba(198,240,74,.07), rgba(255,255,255,.018));
+}
+.numeric-copy-card p { margin: 0; color: #A9B4C8; font-size: 13px; line-height: 1.65; }
+.stat-number-chip {
+  display: inline-block;
+  margin: 1px 1px;
+  padding: 1px 6px;
+  border: 1px solid rgba(198,240,74,.22);
+  border-radius: 6px;
+  background: rgba(198,240,74,.11);
+  color: #d8f78d;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Catching already presents dynamic percentages as metric tiles; make those figures pop. */
+.odds-results { gap: 10px; }
+.odds-metric {
+  border: 1px solid rgba(198,240,74,.2);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(198,240,74,.075), rgba(255,255,255,.018));
+}
+.odds-metric strong {
+  color: #d8f78d;
+  font-size: clamp(22px, 3vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep tier-label sticky positioning effective while preserving clipped card content. */
+.home-page .tier { overflow: visible; }
+.home-page .tier-label {
+  border-top-left-radius: var(--radius);
+  border-bottom-left-radius: var(--radius);
+}
+.home-page .tier-content {
+  overflow: hidden;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+@media (max-width: 640px) {
+  .home-page .tier-label {
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+    border-bottom-left-radius: 0;
+  }
+  .home-page .tier-content {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+}

@@ -18,7 +18,7 @@
   <text x="56" y="62" fill="#17220f" font-family="Georgia,serif" font-size="52" font-weight="700" text-anchor="middle">S</text>
   <text x="142" y="38" fill="#c9f36a" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">TOP UTILITY</text>
   <text x="142" y="68" fill="#f2f5fb" font-family="Georgia,serif" font-size="27">Brawlcicle  ·  Magnatlas  ·  Alchetoad</text>
-  <text x="1090" y="55" fill="#91a18a" font-family="Arial,sans-serif" font-size="13" text-anchor="end">PROVISIONAL</text>
+  <text x="1090" y="55" fill="#8C8C8C" font-family="Arial,sans-serif" font-size="11" text-anchor="end" letter-spacing="1">PROVISIONAL</text>
 </g>
 <g transform="translate(36 231)">
   <rect width="1128" height="91" rx="16" fill="#1b293b" stroke="#3b5264"/>
@@ -26,7 +26,7 @@
   <text x="56" y="62" fill="#102536" font-family="Georgia,serif" font-size="52" font-weight="700" text-anchor="middle">A</text>
   <text x="142" y="38" fill="#91d8f3" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">STRONG PICKS</text>
   <text x="142" y="68" fill="#f2f5fb" font-family="Georgia,serif" font-size="27">Scorvern  ·  Quinferno  ·  Floruxie</text>
-  <text x="1090" y="55" fill="#879dad" font-family="Arial,sans-serif" font-size="13" text-anchor="end">PROVISIONAL</text>
+  <text x="1090" y="55" fill="#8C8C8C" font-family="Arial,sans-serif" font-size="11" text-anchor="end" letter-spacing="1">PROVISIONAL</text>
 </g>
 <g transform="translate(36 334)">
   <rect width="1128" height="91" rx="16" fill="#211f39" stroke="#534a75"/>
@@ -34,6 +34,6 @@
   <text x="56" y="62" fill="#211936" font-family="Georgia,serif" font-size="52" font-weight="700" text-anchor="middle">B</text>
   <text x="142" y="38" fill="#b8a6ff" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">SPECIALISTS</text>
   <text x="142" y="68" fill="#f2f5fb" font-family="Georgia,serif" font-size="27">Excalibear  ·  Dreadrakel  ·  Timburnal</text>
-  <text x="1090" y="55" fill="#a49bc7" font-family="Arial,sans-serif" font-size="13" text-anchor="end">PROVISIONAL</text>
+  <text x="1090" y="55" fill="#8C8C8C" font-family="Arial,sans-serif" font-size="11" text-anchor="end" letter-spacing="1">PROVISIONAL</text>
 </g>
 </svg>
