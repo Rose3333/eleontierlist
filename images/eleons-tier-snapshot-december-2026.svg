@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+<title id="title">Eleons PvE tier snapshot — December 2026</title>
+<desc id="desc">A horizontal S, A and B tier card showing the current provisional homepage picks: S tier Brawlcicle, Magnatlas and Alchetoad; A tier Scorvern, Quinferno and Floruxie; B tier Excalibear, Dreadrakel and Timburnal.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151e34"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c9f36a"/><stop offset="1" stop-color="#8ebf4b"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#91d8f3"/><stop offset="1" stop-color="#629ebc"/></linearGradient>
+  <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b8a6ff"/><stop offset="1" stop-color="#8270c9"/></linearGradient>
+</defs>
+<rect width="1200" height="470" rx="28" fill="url(#bg)"/>
+<rect x="1" y="1" width="1198" height="468" rx="27" fill="none" stroke="#34425d" stroke-width="2"/>
+<text x="42" y="48" fill="#c9f36a" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">ELEONS TIER LIST · INDEPENDENT PVE GUIDE</text>
+<text x="42" y="100" fill="#f2f5fb" font-family="Georgia,serif" font-size="39">PVE TIER SNAPSHOT</text>
+<text x="1156" y="94" fill="#a3aec5" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="end" letter-spacing="2">DECEMBER 2026</text>
+<g transform="translate(36 128)">
+  <rect width="1128" height="91" rx="16" fill="#1e2c3d" stroke="#455a49"/>
+  <rect width="112" height="91" rx="16" fill="url(#lime)"/>
+  <text x="56" y="62" fill="#17220f" font-family="Georgia,serif" font-size="52" font-weight="700" text-anchor="middle">S</text>
+  <text x="142" y="38" fill="#c9f36a" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">TOP UTILITY</text>
+  <text x="142" y="68" fill="#f2f5fb" font-family="Georgia,serif" font-size="27">Brawlcicle  ·  Magnatlas  ·  Alchetoad</text>
+  <text x="1090" y="55" fill="#91a18a" font-family="Arial,sans-serif" font-size="13" text-anchor="end">3 picks</text>
+</g>
+<g transform="translate(36 231)">
+  <rect width="1128" height="91" rx="16" fill="#1b293b" stroke="#3b5264"/>
+  <rect width="112" height="91" rx="16" fill="url(#blue)"/>
+  <text x="56" y="62" fill="#102536" font-family="Georgia,serif" font-size="52" font-weight="700" text-anchor="middle">A</text>
+  <text x="142" y="38" fill="#91d8f3" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">STRONG PICKS</text>
+  <text x="142" y="68" fill="#f2f5fb" font-family="Georgia,serif" font-size="27">Scorvern  ·  Quinferno  ·  Floruxie</text>
+  <text x="1090" y="55" fill="#879dad" font-family="Arial,sans-serif" font-size="13" text-anchor="end">12 picks</text>
+</g>
+<g transform="translate(36 334)">
+  <rect width="1128" height="91" rx="16" fill="#211f39" stroke="#534a75"/>
+  <rect width="112" height="91" rx="16" fill="url(#violet)"/>
+  <text x="56" y="62" fill="#211936" font-family="Georgia,serif" font-size="52" font-weight="700" text-anchor="middle">B</text>
+  <text x="142" y="38" fill="#b8a6ff" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">SPECIALISTS</text>
+  <text x="142" y="68" fill="#f2f5fb" font-family="Georgia,serif" font-size="27">Excalibear  ·  Dreadrakel  ·  Timburnal</text>
+  <text x="1090" y="55" fill="#a49bc7" font-family="Arial,sans-serif" font-size="13" text-anchor="end">22 picks</text>
+</g>
+</svg>
