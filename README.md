@@ -29,7 +29,7 @@ A static multi-page fan guide for Roblox Eleons. Built with plain HTML, CSS, SVG
 
 Connect this GitHub repository to Vercel and use the `main` branch. No framework preset or build command is required; publish the repository root.
 
-The current canonical base URL is `https://eleontierlist.com`. After a custom domain is purchased and assigned as the Vercel primary domain, update canonical URLs, social URLs, `robots.txt` and `sitemap.xml` to that hostname. Configure the www hostname as a redirect to the canonical hostname.
+The current canonical base URL is [eleontierlist.com](https://eleontierlist.com/). After a custom domain is purchased and assigned as the Vercel primary domain, update canonical URLs, social URLs, `robots.txt` and `sitemap.xml` to that hostname. Configure the www hostname as a redirect to the canonical hostname.
 
 ## Editorial method
 
@@ -62,7 +62,7 @@ Review game changes and well-sourced community testing every 2–3 days during t
 4. Update `lastmod` in `sitemap.xml`.
 5. Commit to `main`; Vercel's Git integration deploys from the branch.
 
-Core guide content was reviewed December 25, 2026. The homepage currently contains 37 provisional ranked entries; the separate research queue contains 2 unranked entries. Placements may change with patches and better evidence.
+Core guide content was reviewed December 28, 2026. The homepage currently contains 37 provisional ranked entries; the separate research queue contains 2 unranked entries. Placements may change with patches and better evidence.
 
 ## Content rights and affiliation
 
