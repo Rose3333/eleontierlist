@@ -275,28 +275,28 @@
     }
   }
   </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Eleons tier list home"><span class="brand-mark">E</span> Eleons Tier List</a>
-      <nav class="nav" aria-label="Main navigation"><a href="/">Tier List</a><a href="/codes/">Codes</a><a href="/all-eleons/">All Eleons</a><a href="/morfur/">Morfur</a><a href="/eleons-roblox/">Eleons Roblox</a><a href="/stats/">Stats</a><a href="/about/">About</a><a href="/catching/">Catching</a><a href="/starters/">Starters</a><a href="/gym-battles/">Gyms</a></nav>
-    </div>
-  </header>
+<body class="home-page">
+  <header class="topbar site-header">
+  <div class="wrap topbar-inner header-inner">
+    <a class="brand" href="/" aria-label="Eleons Tier List home"><span class="brand-mark">E</span> Eleons Tier List</a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="nav site-nav" id="site-nav" aria-label="Main navigation"><a href="/" aria-current="page">Tier List</a><a href="/codes/">Codes</a><a href="/all-eleons/">All Eleons</a><a href="/morfur/">Morfur</a><a href="/eleons-roblox/">Eleons Roblox</a><a href="/catching/">Catching</a><a href="/starters/">Starters</a><details class="nav-more"><summary>More</summary><div class="nav-menu"><a href="/stats/">Stats</a><a href="/about/">About</a><a href="/gym-battles/">Gyms</a></div></details></nav>
+  </div>
+</header>
 
   <main id="top">
     <section class="wrap hero">
-      <div>
+      <div class="hero-intro">
         <h1>Eleons <span>Tier List</span></h1>
         <p class="hero-answer">Brawlcicle (Common) and Magnatlas are the strongest early PvE starters; see the full ranking below.</p>
-        <p class="hero-updated">Updated December 28, 2026 — 37 Eleons ranked for the current PvE meta, rebuilt from in-game stat grades. New this week: Morfur evolution paths, gym-win combos for the first three gyms, and what changed since launch (Dec 22).</p>
-        <p class="hero-copy">Compare Eleons by their documented PvE roles, then plan the practical parts of a run: which starter fits the first gym, where to search on the opening route, how catch odds change, and what the stat grades actually mean. Rankings remain provisional where the evidence is incomplete.</p>
-        <div class="hero-actions">
-          <a class="button" href="#rankings">Browse rankings ↓</a>
-          <a class="button secondary" href="#starters">Best starter?</a>
-          <a class="button secondary" href="/gym-battles/">First gym guide</a>
-        </div>
-        <p class="hero-note">Independent fan-made guide · PvE focus · Not affiliated with or endorsed by Eleon Co. or Roblox</p>
+        <details class="hero-details">
+          <summary>About this tier list</summary>
+          <p class="hero-updated">Updated December 28, 2026 — 37 Eleons ranked for the current PvE meta, rebuilt from in-game stat grades. New this week: Morfur evolution paths, gym-win combos for the first three gyms, and what changed since launch (Dec 22).</p>
+          <p class="hero-copy">Compare Eleons by their documented PvE roles, then plan the practical parts of a run: which starter fits the first gym, where to search on the opening route, how catch odds change, and what the stat grades actually mean. Rankings remain provisional where the evidence is incomplete.</p>
+        </details>
       </div>
       <div class="hero-art">
         <img class="hero-image"
@@ -308,6 +308,12 @@
           loading="eager" fetchpriority="high" decoding="async">
         <span class="art-caption">CATCH · TRAIN · EVOLVE</span>
       </div>
+      <div class="hero-actions">
+          <a class="button" href="#rankings">Browse rankings ↓</a>
+          <a class="button secondary" href="#starters">Best starter?</a>
+          <a class="button secondary" href="/gym-battles/">First gym guide</a>
+        </div>
+      <p class="hero-note">Independent fan-made guide · PvE focus · Not affiliated with or endorsed by Eleon Co. or Roblox</p>
     </section>
 
     <section class="wrap field-path" aria-label="Build a stronger Eleons team">
@@ -688,5 +694,6 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/site-nav.js" defer></script>
 </body>
 </html>
