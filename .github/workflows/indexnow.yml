@@ -1,0 +1,124 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Submit changed or all sitemap URLs to IndexNow
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import glob
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import urllib.request
+          import urllib.error
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          SITE = "https://eleontierlist.com"
+          event = os.environ.get("EVENT_NAME", "push")
+
+          key_files = [
+              Path(p) for p in glob.glob("*.txt")
+              if re.fullmatch(r"[A-Za-z0-9-]{8,128}\\.txt", Path(p).name)
+          ]
+          if len(key_files) != 1:
+              raise SystemExit(f"Expected exactly one root IndexNow key file; found {len(key_files)}")
+
+          key_path = key_files[0]
+          key = key_path.stem
+          if key_path.read_text(encoding="utf-8").strip() != key:
+              raise SystemExit("IndexNow key file content does not match its filename")
+
+          urls = set()
+
+          if event == "workflow_dispatch":
+              root = ET.parse("sitemap.xml").getroot()
+              for node in root.iter():
+                  if node.tag.endswith("loc") and node.text:
+                      urls.add(node.text.strip())
+              print(f"Manual run: loaded {len(urls)} URLs from sitemap.xml")
+          else:
+              before = os.environ.get("BEFORE_SHA", "")
+              after = os.environ.get("AFTER_SHA", "HEAD")
+              if not before or set(before) == {"0"}:
+                  changed = subprocess.check_output(
+                      ["git", "ls-files", "*.html"], text=True
+                  ).splitlines()
+              else:
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", "--diff-filter=ACMRTD", before, after],
+                      text=True
+                  ).splitlines()
+
+              for item in changed:
+                  path = item.replace("\\", "/")
+                  if path == "index.html":
+                      urls.add(SITE + "/")
+                  elif path.endswith("/index.html") and not path.startswith("images/"):
+                      slug = path[:-len("/index.html")].strip("/")
+                      urls.add(SITE + "/" + slug + "/")
+
+              print(f"Push run: found {len(urls)} changed page URL(s)")
+
+          if not urls:
+              print("No page URLs to submit; nothing to do.")
+              sys.exit(0)
+
+          url_list = sorted(urls)
+          if len(url_list) > 10000:
+              raise SystemExit("IndexNow supports at most 10,000 URLs in one request")
+
+          payload = {
+              "host": "eleontierlist.com",
+              "key": key,
+              "keyLocation": f"{SITE}/{key_path.name}",
+              "urlList": url_list,
+          }
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  body = response.read().decode("utf-8", errors="replace")
+                  print(f"IndexNow response: HTTP {response.status}")
+                  if body:
+                      print(body)
+                  if not 200 <= response.status < 300:
+                      raise SystemExit("IndexNow submission did not succeed")
+          except urllib.error.HTTPError as error:
+              details = error.read().decode("utf-8", errors="replace")
+              print(f"IndexNow HTTP {error.code}: {details}")
+              raise
+          except urllib.error.URLError as error:
+              raise SystemExit(f"Could not reach IndexNow: {error}")
+
+          print("Submitted URLs:")
+          for url in url_list:
+              print(f" - {url}")
+          PY
