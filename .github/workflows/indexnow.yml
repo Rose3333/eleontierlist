@@ -54,11 +54,8 @@ jobs:
           urls = set()
 
           if event == "workflow_dispatch":
-              root = ET.parse("sitemap.xml").getroot()
-              for node in root.iter():
-                  if node.tag.endswith("loc") and node.text:
-                      urls.add(node.text.strip())
-              print(f"Manual run: loaded {len(urls)} URLs from sitemap.xml")
+              changed = []
+              submit_all = True
           else:
               before = os.environ.get("BEFORE_SHA", "")
               after = os.environ.get("AFTER_SHA", "HEAD")
@@ -72,6 +69,20 @@ jobs:
                       text=True
                   ).splitlines()
 
+              # A sitemap, workflow or root key change should refresh every submitted URL.
+              submit_all = (
+                  "sitemap.xml" in changed
+                  or ".github/workflows/indexnow.yml" in changed
+                  or any(re.fullmatch(r"[A-Za-z0-9-]{8,128}\\.txt", Path(p).name) for p in changed)
+              )
+
+          if submit_all:
+              root = ET.parse("sitemap.xml").getroot()
+              for node in root.iter():
+                  if node.tag.endswith("loc") and node.text:
+                      urls.add(node.text.strip())
+              print(f"Full sitemap submission: loaded {len(urls)} URLs from sitemap.xml")
+          else:
               for item in changed:
                   path = item.replace("\\", "/")
                   if path == "index.html":
